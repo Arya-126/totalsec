@@ -1,0 +1,168 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-border: #21262d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --bad: #f85149;
+  --info: #58a6ff;
+  --accent: #58a6ff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { font-size: 2.2rem; }
+h1 { font-size: 1.5rem; }
+.tagline { color: var(--muted); font-size: 0.85rem; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+.badge {
+  background: var(--warn);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.hidden { display: none !important; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.score-panel { display: flex; align-items: center; gap: 32px; }
+
+.score-ring {
+  --pct: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-color, var(--accent)) calc(var(--pct) * 1%), #21262d 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.6s;
+}
+
+.score-inner {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#score-value { font-size: 2.4rem; font-weight: 700; }
+.score-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.score-meta h2 { margin-bottom: 8px; }
+.muted { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+.btn {
+  background: var(--panel-border);
+  color: var(--text);
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: #30363d; }
+.btn.primary { background: var(--accent); color: #0d1117; font-weight: 600; border: none; }
+.btn.primary:hover { filter: brightness(1.15); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.action-result { margin-top: 12px; font-size: 0.9rem; color: var(--info); }
+
+.checks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.check-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-left: 4px solid var(--muted);
+  border-radius: 10px;
+  padding: 18px;
+}
+.check-card.ok   { border-left-color: var(--ok); }
+.check-card.warn { border-left-color: var(--warn); }
+.check-card.bad  { border-left-color: var(--bad); }
+.check-card.info { border-left-color: var(--info); }
+.check-card.error{ border-left-color: var(--muted); }
+
+.check-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.check-head h3 { font-size: 1rem; }
+
+.status-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.status-pill.ok   { background: rgba(63,185,80,.15);  color: var(--ok); }
+.status-pill.warn { background: rgba(210,153,34,.15); color: var(--warn); }
+.status-pill.bad  { background: rgba(248,81,73,.15);  color: var(--bad); }
+.status-pill.info { background: rgba(88,166,255,.15); color: var(--info); }
+.status-pill.error{ background: rgba(139,148,158,.15);color: var(--muted); }
+
+.check-summary { margin: 10px 0 6px; font-size: 0.9rem; line-height: 1.45; }
+
+details.check-details { margin-top: 8px; }
+details.check-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.8rem;
+  user-select: none;
+}
+details.check-details ul {
+  margin: 8px 0 0 18px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.honesty p { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
+.honesty strong { color: var(--text); }
+
+@media (max-width: 640px) {
+  .score-panel { flex-direction: column; text-align: center; }
+  header { flex-direction: column; gap: 14px; }
+}

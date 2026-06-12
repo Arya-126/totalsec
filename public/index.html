@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TotalSec — Security Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">🛡️</span>
+      <div>
+        <h1>TotalSec</h1>
+        <p class="tagline">Local Windows security dashboard — runs entirely on your machine</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="audit-badge" class="badge hidden">AUDIT MODE</span>
+      <button id="refresh-btn" class="btn primary">↻ Re-scan</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="score-section" class="panel score-panel">
+      <div class="score-ring" id="score-ring">
+        <div class="score-inner">
+          <span id="score-value">–</span>
+          <span class="score-label">Security score</span>
+        </div>
+      </div>
+      <div class="score-meta">
+        <h2 id="score-headline">Scanning your system…</h2>
+        <p id="score-detail">Running 11 read-only checks. Nothing is changed on your computer.</p>
+        <p id="generated-at" class="muted"></p>
+      </div>
+    </section>
+
+    <section class="panel actions-panel">
+      <h2>Protective actions</h2>
+      <p class="muted">These run only when you click them — TotalSec never acts on its own. They use Windows Defender, your built-in antivirus.</p>
+      <div class="actions">
+        <button class="btn action" data-action="update-signatures">⬆ Update virus definitions</button>
+        <button class="btn action" data-action="quick-scan">⚡ Run quick scan</button>
+        <button class="btn action" data-action="full-scan">🔍 Run full scan</button>
+      </div>
+      <p id="action-result" class="action-result hidden"></p>
+    </section>
+
+    <section id="checks-grid" class="checks-grid">
+      <!-- check cards rendered here -->
+    </section>
+
+    <section class="panel honesty">
+      <h2>What TotalSec is — and is not</h2>
+      <p>
+        TotalSec is a <strong>security audit and hardening dashboard</strong>. It inspects your
+        antivirus, firewall, open ports, network connections, startup programs, scheduled tasks,
+        user accounts, Remote Desktop, Defender exclusions, and Windows updates — then tells you
+        plainly what is fine and what to fix.
+      </p>
+      <p>
+        It is <strong>not an antivirus</strong> and no honest app this size could be one. Real-time
+        malware protection on Windows is Windows Defender's job; TotalSec verifies Defender is
+        healthy and lets you drive it (scans, definition updates). All checks are read-only.
+      </p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

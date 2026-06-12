@@ -1,0 +1,14 @@
+<Configuration>
+  <!-- Windows Sandbox config (requires Windows Pro/Enterprise).
+       Mounts the totalsec folder READ-ONLY and starts the app in audit mode. -->
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\Users\arya1\OneDrive\Desktop\totalsec</HostFolder>
+      <SandboxFolder>C:\totalsec</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell -ExecutionPolicy Bypass -NoExit -File C:\totalsec\sandbox-setup.ps1</Command>
+  </LogonCommand>
+</Configuration>
