@@ -1,8 +1,8 @@
 # 🛡️ TotalSec — Local Windows Security Dashboard
 
 A tiny, fully-auditable security dashboard for your own Windows PC. One click runs
-11 system checks and gives you a security score, plain-English findings, and
-one-click protective actions powered by Windows Defender.
+17 system checks and gives you a security score, plain-English findings, change
+detection between scans, and one-click protective actions powered by Windows Defender.
 
 ## What it checks
 
@@ -19,6 +19,24 @@ one-click protective actions powered by Windows Defender.
 | Remote Desktop | Whether RDP is open (a common attack path) |
 | Defender exclusions | Folders/processes Defender is told to ignore (malware hides here) — needs admin |
 | Windows updates | How recently the system was patched |
+| Program signatures | Whether startup/listening programs are digitally signed — malware usually isn't |
+| Hosts file | Domain redirections (malware blocks antivirus/banking sites this way) |
+| Disk encryption | BitLocker status — protects your files if the device is stolen |
+| SMBv1 | The legacy protocol WannaCry ransomware spread through — should be off |
+| Secure Boot & UAC | Rootkit protection at boot + admin-elevation prompting |
+| Network profile | Whether the current network is treated as Private or Public |
+
+## Change detection (the most important feature)
+
+Every scan saves a local snapshot (`history.json`, capped at 50 scans, never
+leaves this folder). The next scan diffs against it and shows exactly what
+**appeared or disappeared**: new startup programs, new scheduled tasks, new
+open ports, new Defender exclusions, new admin users, new unsigned binaries,
+new hosts-file entries — which is precisely how a real infection announces
+itself. A score trend line shows your posture over time.
+
+Tip: run a scan when you know the machine is clean (that's your baseline),
+then re-scan whenever something feels off.
 
 ## What it is NOT (read this)
 

@@ -159,6 +159,21 @@ details.check-details ul {
   word-break: break-word;
 }
 
+#diff-panel code {
+  background: var(--panel-border);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+}
+.diff-clean { color: var(--ok); margin-top: 12px; font-size: 0.95rem; }
+.diff-status { margin-top: 10px; font-size: 0.9rem; color: var(--warn); }
+.diff-group { margin-top: 12px; }
+.diff-group h4 { font-size: 0.9rem; margin-bottom: 4px; }
+.diff-group ul { list-style: none; margin-left: 4px; font-size: 0.85rem; line-height: 1.7; word-break: break-word; }
+.diff-added { color: var(--warn); }
+.diff-removed { color: var(--muted); }
+.spark { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+
 .honesty p { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
 .honesty strong { color: var(--text); }
 

@@ -39,6 +39,52 @@ function scoreColor(score) {
   return 'var(--bad)';
 }
 
+function renderSparkline(hist) {
+  if (!hist || hist.length < 2) return '';
+  const w = 220, h = 42;
+  const scores = hist.map((p) => p.score);
+  const min = Math.min(...scores);
+  const max = Math.max(...scores);
+  const span = Math.max(max - min, 1);
+  const pts = hist
+    .map((p, i) =>
+      `${((i / (hist.length - 1)) * (w - 4) + 2).toFixed(1)},` +
+      `${(h - 5 - ((p.score - min) / span) * (h - 10)).toFixed(1)}`
+    )
+    .join(' ');
+  return `<div class="spark">
+    <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <span class="muted">Score trend — last ${hist.length} scans (${min}–${max})</span>
+  </div>`;
+}
+
+function renderDiff(diff, scoreHistory) {
+  const el = document.getElementById('diff-content');
+  const spark = renderSparkline(scoreHistory);
+  if (!diff) {
+    el.innerHTML = `<p class="muted">This is the first recorded scan — a baseline has been saved. From the next scan onward, anything that appears or disappears will be listed here.</p>${spark}`;
+    return;
+  }
+  const when = new Date(diff.previousScanAt).toLocaleString();
+  if (!diff.changes.length && !diff.statusChanges.length) {
+    el.innerHTML = `<p class="diff-clean">✔ Nothing changed since the previous scan (${when}).</p>${spark}`;
+    return;
+  }
+  let html = `<p class="muted">Compared with previous scan (${when}):</p>`;
+  for (const sc of diff.statusChanges) {
+    html += `<p class="diff-status">${escapeHtml(sc.check)}: <strong>${sc.from} → ${sc.to}</strong></p>`;
+  }
+  for (const ch of diff.changes) {
+    html += `<div class="diff-group"><h4>${escapeHtml(ch.check)}</h4><ul>`;
+    html += ch.added.map((i) => `<li class="diff-added">＋ ${escapeHtml(i)}</li>`).join('');
+    html += ch.removed.map((i) => `<li class="diff-removed">－ ${escapeHtml(i)}</li>`).join('');
+    html += `</ul></div>`;
+  }
+  el.innerHTML = html + spark;
+}
+
 function scoreHeadlineText(score, checks) {
   const bad = checks.filter((c) => c.status === 'bad').length;
   const warn = checks.filter((c) => c.status === 'warn').length;
@@ -50,7 +96,7 @@ function scoreHeadlineText(score, checks) {
 async function loadChecks() {
   refreshBtn.disabled = true;
   scoreHeadline.textContent = 'Scanning your system…';
-  scoreDetail.textContent = 'Running 11 read-only checks. Nothing is changed on your computer.';
+  scoreDetail.textContent = 'Running 17 read-only checks. Nothing is changed on your computer.';
   scoreValue.textContent = '–';
   grid.innerHTML = '';
   try {
@@ -67,6 +113,8 @@ async function loadChecks() {
     scoreDetail.textContent =
       'Score covers antivirus, firewall, exposure, persistence and account checks. Open each card for details.';
     generatedAt.textContent = `Last scan: ${new Date(data.generatedAt).toLocaleString()}`;
+
+    renderDiff(data.diff, data.scoreHistory);
 
     const order = { bad: 0, warn: 1, error: 2, info: 3, ok: 4 };
     data.checks
